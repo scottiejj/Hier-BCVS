@@ -1,6 +1,6 @@
 # Hier-BCVS
 
-Hier-BCVS jointly estimates latent cell clusters, selects the features that separate them, and predicts a binary patient outcome from single-cell data. Each patient has a Dirichlet vector of cluster proportions, and the outcome follows a logistic regression on these proportions. Each cell feature follows a mixture of a cluster-specific Gaussian and a shared background Gaussian, with a feature-specific weight $\phi$ on the cluster component. The model is fitted by stochastic variational inference using Pyro.
+Hier-BCVS is a hierarchical Bayesian model that jointly identifies latent cell clusters, selects features that distinguish these clusters, and predicts binary patient outcomes from patient-specific cluster proportions. The proportions follow a Dirichlet prior and enter the outcome model through logistic regression. Each cell-level feature follows a mixture of cluster-specific and shared background Gaussian components, weighted by a feature-specific probability shared across cells and patients. Posterior inference uses stochastic variational inference implemented in Pyro.
 
 | File | Content |
 | --- | --- |
