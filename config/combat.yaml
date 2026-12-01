@@ -1,0 +1,31 @@
+# Settings of the COMBAT analysis (COVID-19 vs non-COVID, PCA features).
+
+model:
+  J: 10                  # number of clusters
+  alpha: 0.05            # Dirichlet concentration of the patient proportions
+  tau: 10.0              # prior sd of the cluster coefficients
+  phi_a0: 1.0            # Beta prior of the inclusion weights
+  phi_b0: 1.0
+  sigma_mu: 5.0          # prior sd of the cluster means
+  sigma_mu0: 5.0         # prior sd of the background means
+  a0: 2.0                # inverse-gamma prior of the variances
+  b0: 1.0
+  reg_var: 0.01          # variance floor
+
+training:
+  num_steps: 20000
+  lr: 0.001
+  batch_size: 20000      # cells per step; null uses all cells
+  print_every: 500       # 0 turns printing off
+  early_stop: false
+  es_patience: 5         # windows without improvement before stopping
+  es_window: 100         # steps per window
+  es_rel_tol: 1.0e-4     # relative improvement of the windowed mean loss
+  pred_steps: 5000       # held-out proportions, with early stopping
+  pred_print_every: 500
+  pred_es_patience: 5
+  pred_es_window: 100
+  pred_es_rel_tol: 1.0e-4
+  gmm_n_init: 5          # restarts of the Gaussian mixture initialisation
+  device: auto           # cuda if available, otherwise cpu
+  seed: 42

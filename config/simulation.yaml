@@ -1,0 +1,44 @@
+# Base setting of the simulation study.
+
+data:
+  seed: 42
+  n_patients: 100
+  cells_per_patient: [100, 500]
+  train_frac: 0.8
+  J: 10                  # true clusters
+  G: 500                 # features
+  K_true: 25             # informative features
+  signal_strength: 0.1   # variance of the cluster means on informative features
+  noise_variance: 1.0
+  alpha_base: 1.0        # Dirichlet concentration of the true proportions
+  beta_max: 8            # coefficient of the first J // 2 clusters; the others balance to zero sum
+
+model:
+  J: 10
+  alpha: 1.0
+  tau: 10.0
+  phi_a0: 1.0
+  phi_b0: 1.0
+  sigma_mu: 5.0
+  sigma_mu0: 5.0
+  a0: 2.0
+  b0: 1.0
+  reg_var: 0.01
+
+training:
+  num_steps: 10000
+  lr: 0.02
+  batch_size: null
+  print_every: 100
+  early_stop: true
+  es_patience: 10
+  es_window: 100
+  es_rel_tol: 1.0e-4
+  pred_steps: 3000
+  pred_print_every: 500
+  pred_es_patience: 10
+  pred_es_window: 100
+  pred_es_rel_tol: 1.0e-4
+  gmm_n_init: 5
+  device: auto
+  seed: 0
