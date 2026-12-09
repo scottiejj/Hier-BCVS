@@ -2,7 +2,8 @@
 
 import torch
 
-from .model import check_cells, log_components, resolve_device
+from .model import log_components
+from .run import check_cells, resolve_device
 
 
 @torch.no_grad()

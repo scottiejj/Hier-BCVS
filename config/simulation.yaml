@@ -1,10 +1,11 @@
 # Base setting of the simulation study.
 
-data:
+train_frac: 0.8          # share of patients used for fitting
+
+data:                    # arguments of simulate_data
   seed: 42
   n_patients: 100
   cells_per_patient: [100, 500]
-  train_frac: 0.8
   J: 10                  # true clusters
   G: 500                 # features
   K_true: 25             # informative features
