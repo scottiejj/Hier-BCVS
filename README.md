@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python demo.py
 ```
 
-The demo fits 80 simulated patients and predicts outcomes for 20 held-out patients. It reports ROC AUC, cluster agreement with the simulated labels (adjusted Rand index), and how many informative and noise features were selected. The defaults in [config/simulation.yaml](config/simulation.yaml) reproduce the paper's base setting. To change the settings, copy the YAML file and run `python demo.py path/to/config.yaml`.
+The demo fits 80 simulated patients and predicts outcomes for 20 held-out patients. It reports ROC AUC, cluster agreement with the simulated labels, and how many informative and noise features were selected. The defaults in [config/simulation.yaml](config/simulation.yaml) reproduce the paper's base setting. To change the settings, copy the YAML file and run `python demo.py path/to/config.yaml`.
 
 ## Simulate a dataset in Python
 
